@@ -1,0 +1,510 @@
+/* =====================================
+   GOOGLE FONT
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* =====================================
+   BODY
+===================================== */
+
+body{
+
+    background:linear-gradient(135deg,#061A40,#0B2C5F,#155799);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    color:#fff;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar{
+
+    background:rgba(6,26,64,.95);
+
+    backdrop-filter:blur(12px);
+
+    padding:18px 0;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.navbar-brand{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#fff!important;
+
+}
+
+.navbar-brand i{
+
+    color:#FFC107;
+
+    margin-right:8px;
+
+}
+
+.navbar .btn{
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    padding:10px 24px;
+
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero-section{
+
+    padding:70px 0 40px;
+
+}
+
+.hero-section h1{
+
+    font-size:50px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+.hero-section p{
+
+    font-size:18px;
+
+    opacity:.95;
+
+}
+
+.hero-section img{
+    animation:float 8s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-5px);}
+100%{transform:translateY(0);}
+}
+
+
+
+/* =====================================
+   BADGES
+===================================== */
+
+.badge{
+
+    border-radius:25px;
+
+    padding:14px 20px;
+
+    font-size:15px;
+
+    margin-right:10px;
+
+}
+
+/* =====================================
+   BANKING CARD
+===================================== */
+
+.banking-card{
+
+    background:rgba(255,255,255,.98);
+
+    border:none;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0 25px 50px rgba(0,0,0,.30);
+
+    transition:.4s;
+
+}
+
+.banking-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+/* =====================================
+   CARD HEADINGS
+===================================== */
+
+.banking-card h2{
+
+    font-weight:700;
+
+    color:#12355B;
+
+}
+
+.banking-card p{
+
+    color:#6c757d;
+
+}
+
+/* =====================================
+   LABELS
+===================================== */
+
+.form-label{
+
+    color:#12355B;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+}
+
+.form-label i{
+
+    margin-right:8px;
+
+}
+/* =====================================
+   FORM INPUTS
+===================================== */
+
+.form-control,
+.form-select{
+
+height:58px;
+
+border-radius:15px;
+
+border:1px solid #d9e3f0;
+
+background:#f8fbff;
+
+font-size:15px;
+
+padding:12px 18px;
+
+transition:.3s;
+
+box-shadow:none;
+
+}
+
+.form-control:hover,
+.form-select:hover{
+
+border-color:#0d6efd;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+border-color:#0d6efd;
+
+background:#fff;
+
+box-shadow:0 0 12px rgba(13,110,253,.20);
+
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn-primary{
+
+background:linear-gradient(135deg,#1565C0,#0D47A1);
+
+border:none;
+
+border-radius:15px;
+
+font-weight:600;
+
+transition:.4s;
+
+}
+
+.btn-primary:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 15px 25px rgba(0,0,0,.20);
+
+}
+
+.btn-warning{
+
+border-radius:15px;
+
+font-weight:600;
+
+}
+
+.btn-light{
+
+border-radius:15px;
+
+font-weight:600;
+
+}
+
+/* =====================================
+   ALERT BOX
+===================================== */
+
+.alert{
+
+border-radius:20px;
+
+border:none;
+
+padding:25px;
+
+background:#eef6ff;
+
+color:#12355B;
+
+}
+
+.alert h5{
+
+font-weight:700;
+
+margin-bottom:15px;
+
+}
+
+/* =====================================
+   BUTTON ICON
+===================================== */
+
+button i{
+
+margin-right:8px;
+
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer{
+
+margin-top:50px;
+
+padding:30px;
+
+background:#061A40;
+
+font-size:15px;
+
+letter-spacing:.5px;
+
+}
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+.banking-card{
+
+animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+0%{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:992px){
+
+.hero-section{
+
+text-align:center;
+
+}
+
+.hero-section img{
+
+margin-top:40px;
+
+max-width:250px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-section h1{
+
+font-size:34px;
+
+}
+
+.banking-card{
+
+padding:25px;
+
+}
+
+.navbar-brand{
+
+font-size:22px;
+
+}
+
+.btn{
+
+width:100%;
+
+margin-top:10px;
+
+}
+
+}
+/* =====================================
+   FULL WIDTH LAYOUT
+===================================== */
+
+.container{
+    max-width:1400px !important;
+}
+
+.hero-section{
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+}
+
+.banking-card{
+    margin-top:-40px;
+}
+
+.card-body{
+    padding:50px !important;
+}
+
+.row{
+    row-gap:15px;
+}
+
+.form-control,
+.form-select{
+    height:60px;
+}
+
+.btn-success{
+
+    background:linear-gradient(135deg,#198754,#0f8b4c);
+
+    border:none;
+
+    border-radius:15px;
+
+    padding:15px 40px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+.btn-success:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+
+}
+
+body{
+
+    background:linear-gradient(135deg,#0A2342,#12355B,#1D4E89);
+
+}
+
+section{
+
+    padding-top:40px;
+
+    padding-bottom:40px;
+
+}
+
+h1,h2,h3{
+
+    font-weight:700;
+
+}
+
+.shadow-lg{
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25)!important;
+
+}
+/* Hero Image */
+
+.hero-image{
+    width:100%;
+    max-width:650px;
+    height:auto;
+    object-fit:contain;
+}
+
+@media(max-width:992px){
+    .hero-image{
+        max-width:450px;
+        margin-top:30px;
+    }
+}

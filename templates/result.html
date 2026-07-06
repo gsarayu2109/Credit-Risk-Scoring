@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Credit Risk Analysis </title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold fs-4" href="/">
+
+<i class="fa-solid fa-building-columns text-warning"></i>
+
+Credit Risk Assessment
+
+</a>
+
+<a href="/" class="btn btn-light">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+New Analysis
+
+</a>
+
+</div>
+
+</nav>
+
+<!-- ================= MAIN ================= -->
+
+<div class="container py-5">
+
+<div class="row g-4">
+
+<!-- LEFT PANEL -->
+
+<div class="col-lg-4">
+
+<div class="card banking-card h-100">
+
+<div class="card-body text-center">
+
+<div class="mb-4">
+
+<i class="fa-solid fa-shield-halved"
+
+style="font-size:90px;color:{{ color }};"></i>
+
+</div>
+
+<h2 class="fw-bold"
+
+style="color:{{ color }};">
+
+{{ prediction }}
+
+</h2>
+
+<p class="text-muted">
+
+AI Credit Assessment Result
+
+</p>
+
+<hr>
+
+<h5 class="fw-bold">
+
+Confidence Score
+
+</h5>
+
+<div class="progress mt-3"
+
+style="height:22px;border-radius:30px;">
+
+<div
+
+class="progress-bar progress-bar-striped progress-bar-animated"
+
+style="width:{{ confidence }}%;
+background:{{ color }};">
+
+{{ confidence }}%
+
+</div>
+
+</div>
+
+<br>
+
+<div class="d-grid">
+
+<a href="/"
+
+class="btn btn-primary btn-lg">
+
+<i class="fa-solid fa-rotate-right"></i>
+
+New Assessment
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div class="col-lg-8">
+
+<div class="card banking-card">
+
+<div class="card-body p-4">
+
+<h2 class="fw-bold">
+
+<i class="fa-solid fa-chart-line text-primary"></i>
+
+Credit Risk Assessment Report
+</h2>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h6 class="text-muted">
+
+Decision
+
+</h6>
+
+<h3 style="color:{{ color }};">
+
+{{ prediction }}
+
+</h3>
+
+</div>
+
+<div class="col-md-6">
+
+<h6 class="text-muted">
+
+Risk Level
+
+</h6>
+
+{% if risk=="Low" %}
+
+<h3 class="text-success">
+🟢 LOW
+</h3>
+
+{% else %}
+
+<h3 class="text-danger">
+🔴 HIGH
+</h3>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<hr>
+<!-- ================= Assessment Summary ================= -->
+
+<h4 class="mb-3">
+
+<i class="fa-solid fa-file-circle-check text-success"></i>
+
+Assessment Summary
+
+</h4>
+
+<div class="alert alert-light border shadow-sm">
+
+<p class="mb-0">
+
+{{ analysis }}
+
+</p>
+
+</div>
+
+<br>
+
+<!-- ================= Recommendation ================= -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+<div class="card-body">
+
+<h4>
+
+<i class="fa-solid fa-lightbulb text-warning"></i>
+
+Recommendation
+
+</h4>
+
+{% if risk == "Low" %}
+
+<div class="alert alert-success mt-3">
+
+<h5>
+
+🟢 Eligible for Standard Processing
+
+</h5>
+
+<p>
+
+The applicant shows a strong financial profile with a low probability of default.
+Loan approval can proceed through the normal banking process.
+
+</p>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger mt-3">
+
+<h5>
+
+🔴 Manual Review Required
+
+</h5>
+
+<p>
+The applicant has a higher probability of default.
+
+Manual verification is recommended before loan approval.
+
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- ================= Statistics ================= -->
+
+<div class="row text-center">
+
+<div class="col-md-4 mb-3">
+
+<div class="card shadow-sm">
+
+<div class="card-body">
+
+<i class="fa-solid fa-brain fa-2x text-primary"></i>
+
+<h6 class="mt-3">
+
+Model Used
+
+</h6>
+
+<h5>{{ model }}</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="card shadow-sm">
+
+<div class="card-body">
+
+<i class="fa-solid fa-chart-column fa-2x text-success"></i>
+
+<h6 class="mt-3">
+
+Confidence
+
+</h6>
+
+<h5>
+
+{{ confidence }}%
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="card shadow-sm">
+
+<div class="card-body">
+
+<i class="fa-solid fa-triangle-exclamation fa-2x text-danger"></i>
+
+<h6 class="mt-3">
+
+Risk Level
+
+</h6>
+
+<h5>
+
+{{ risk }}
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+
+<a href="/"
+
+class="btn btn-primary btn-lg px-5">
+
+<i class="fa-solid fa-arrow-rotate-left"></i>
+
+New Credit Analysis
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer class="text-center text-light mt-5 py-4">
+
+<p>
+
+© 2026 Credit Risk Assessment System | Flask • Python • Random Forest
+
+</p>
+
+</footer>
+
+</body>
+
+</html>
